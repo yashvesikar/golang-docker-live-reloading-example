@@ -1,0 +1,37 @@
+services:
+  golang_hmr:
+    container_name: golang_hmr
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: development
+    volumes:
+      # Cache Go modules and build cache for faster rebuilds
+      - go_modules:/go/pkg/mod
+      - go_build_cache:/root/.cache/go-build
+    ports:
+      - "8080:8080"
+      - "8090:8090" # For Air live-reloading proxy
+    restart: unless-stopped
+    develop:
+      watch:
+      # Sync files
+      - action: sync
+        path: .
+        target: /app
+        ignore:
+          - .git/
+      # Rebuild the container if any of the dependency files update
+      - action: rebuild
+        path: ./go.mod
+        target: /app/go.mod
+      - action: rebuild
+        path: ./go.sum
+        target: /app/go.sum
+      - action: rebuild
+        path: ./.air.toml
+        target: /app/.air.toml
+
+volumes:
+  go_modules:
+  go_build_cache:
