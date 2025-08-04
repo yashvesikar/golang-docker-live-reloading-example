@@ -1,6 +1,6 @@
 # Go Live Reloading + Docker watch
 
-This is a simple example companion project to my post here: https://blog.vesikar.com/go-live-watch
+This is a simple example companion project to my post [here](https://blog.vesikar.com/go-live-watch?ref=ghrepo)
 
 To run the example:
 
